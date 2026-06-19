@@ -1,17 +1,114 @@
 @import "tailwindcss";
 
-:root {
+/* :root {
   --background: #ffffff;
   --foreground: #171717;
+} */
+html {
+  scroll-behavior: smooth;
+}
+body{
+  background-color: black;
+  /* font-family: poppins; */
+}
+@theme {
+  /*color-management: total 9 colors use */
+  --color-branding: #ff014f;
+  /* --color-black: #000000;    */
+  /* dark mode  */
+  /* --color-white: #ffffff; */
+     /* light mode  */
+  /* 3 colors */
+  --color-primary: #9f9f9f;
+  --color-secondary: #d7d9ff;
+  --color-surface: #141414;
+  /* 6colors */
+  --color-muted:#999999;
+  --color-muted-gray:#9b9ba8;
+  --color-border-gray:#ececef14;
+  /* 9 colors */
+
+  /* color management end------------------------------------- */
+
+
+
+
+
+
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* layout-related-custom-class start */
+@layer utilities {
+  .container {
+    @apply max-w-7xl mx-auto
+  }
+
+
+  .section-padding {
+    @apply py-5 lg:py-10
+  }
+
+
+  /* only mobile device margin  */
+  .mobile-margin {
+    @apply mx-1 lg:mx-0;
+  }
+  
+  
+  /* only mobile device padding   */
+  .mobile-padding {
+    @apply px-2 lg:px-0;
+  }
+
+
 }
 
+/*layout-related-custom-class end---------------------------------------*/
+
+
+/*  typography management: */
+@layer utilities {
+  
+  .white-sm-text {
+    @apply text-sm text-white font-bold leading-7 capitalize 
+    
+  }
+  
+  
+  .muted-gray-xs-text {
+    @apply  text-xs text-muted-gray font-normal leading-5 capitalize
+    
+  }
+  
+  
+/* nav-link , */
+.white-base-text {
+  @apply text-base text-white font-normal capitalize
+}
+
+
+
+}
+/*  typography management: end--------------------- */
+
+
+
+
+/* input-field management : */
+/* button management */
+
+
+
+
+
+
+
+
+
+
+
+
+/* 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -23,4 +120,4 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-}
+} */
