@@ -1,0 +1,70 @@
+/* arrow slide btn start... */
+.arrow-btn {
+    /* font-size: 20px; */
+    color: #fff;
+    font-weight: 600;
+    font-family: Arial, sans-serif;
+    /* background: #00B207; */
+    cursor: pointer;
+
+    display: inline-flex;
+justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+
+    border-radius: 100px;
+}
+
+/* Default State */
+.arrow-btn .arrow.left {
+    font-size: 20px;
+    opacity: 0;
+    transform: translateX(-15px);
+    transition: .35s ease-in-out;
+    /* <-- এখানে transition থাকতে হবে */
+}
+
+.arrow-btn .arrow.right {
+    font-size: 20px;
+    opacity: 1;
+    transition: .35s ease-in-out;
+    /* <-- Transition default state */
+}
+
+.arrow-btn .text {
+    font-size: 16px;
+    transition: .35s ease;
+    /* <-- এখানেও default transition */
+}
+
+/* Hover State */
+.arrow-btn:hover .arrow.left {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.arrow-btn:hover .arrow.right {
+    opacity: 0;
+    transform: translateX(15px);
+}
+
+.arrow-btn:hover .text {
+    transform: translateX(8px);
+}
+
+@media (max-width: 993.98px) {
+    .arrow-btn {
+          padding: 10px 12px;
+    }
+    .arrow-btn .text {
+        font-size: 12px;
+    }
+
+    .arrow-btn .arrow.left,
+    .arrow-btn .arrow.right {
+        font-size: 12px;
+    }
+
+}
+/* arrow slide btn end... */

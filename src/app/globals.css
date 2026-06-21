@@ -7,25 +7,27 @@
 html {
   scroll-behavior: smooth;
 }
-body{
+
+body {
   background-color: black;
   /* font-family: poppins; */
 }
+
 @theme {
   /*color-management: total 9 colors use */
   --color-branding: #ff014f;
   /* --color-black: #000000;    */
   /* dark mode  */
   /* --color-white: #ffffff; */
-     /* light mode  */
+  /* light mode  */
   /* 3 colors */
   --color-primary: #9f9f9f;
   --color-secondary: #d7d9ff;
   --color-surface: #141414;
   /* 6colors */
-  --color-muted:#999999;
-  --color-muted-gray:#9b9ba8;
-  --color-border-gray:#ececef14;
+  --color-muted: #999999;
+  --color-muted-gray: #9b9ba8;
+  --color-border-gray: #ececef14;
   /* 9 colors */
 
   /* color management end------------------------------------- */
@@ -39,26 +41,34 @@ body{
 
 /* layout-related-custom-class start */
 @layer utilities {
+
+  /* 1 */
+  .section-padding {
+    @apply py-15 lg:py-25
+  }
+
+
+  .border-bottom {
+    @apply border-b border-b-border-gray
+  }
+
+  /* 2 */
   .container {
     @apply max-w-7xl mx-auto
   }
 
 
-  .section-padding {
-    @apply py-5 lg:py-10
-  }
-
-
-  /* only mobile device margin  */
+  /*3. only mobile device margin  */
   .mobile-margin {
     @apply mx-1 lg:mx-0;
   }
-  
-  
-  /* only mobile device padding   */
+
+
+  /*4. only mobile device padding   */
   .mobile-padding {
-    @apply px-2 lg:px-0;
+    @apply px-3 lg:px-0;
   }
+
 
 
 }
@@ -68,56 +78,120 @@ body{
 
 /*  typography management: */
 @layer utilities {
-  
+
   .white-sm-text {
-    @apply text-sm text-white font-bold leading-7 capitalize 
-    
+    @apply text-sm text-white font-bold leading-7 capitalize
   }
-  
-  
+
+
   .muted-gray-xs-text {
-    @apply  text-xs text-muted-gray font-normal leading-5 capitalize
-    
+    @apply text-xs text-muted-gray font-normal leading-5 capitalize
   }
-  
-  
-/* nav-link , */
-.white-base-text {
-  @apply text-base text-white font-normal capitalize
+
+
+  /* nav-link , */
+  .white-base-text {
+    @apply text-base text-white font-normal capitalize
+  }
+
+  .base-text-branding {
+    @apply text-base text-branding font-medium leading-[100%] tracking-widest capitalize
+  }
+
+
+
+  /* 2.3number typo(lg,xl,2xl) */
+
+  /* 2.4large category typo */
+  .heading-text-48px {
+    @apply text-[25px] lg:text-[48px] text-[#ffffff] font-bold leading-[130%] my-2.5 lg:capitalize;
+  }
+
+
 }
 
-
-
-}
 /*  typography management: end--------------------- */
 
 
 
 
 /* input-field management : */
-/* button management */
-
-
-
-
-
-
-
-
-
-
-
-
-/* 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .swiper-left {
+    @apply cursor-pointer inline-flex justify-center items-center size-11.25 hover:bg-[#ff014f] border border-[#999] hover:border-[#ff014f] rounded-full hover:text-white text-[#999] text-base transition-colors duration-300
   }
+
+  .swiper-right {
+    @apply cursor-pointer inline-flex justify-center items-center size-11.25 hover:bg-[#ff014f] border border-[#999] hover:border-[#ff014f] rounded-full hover:text-white text-[#999] text-base transition-colors duration-300
+  }
+
+
+    .input-field {
+        @apply inline-block px-3.75 py-3 lg:py-5 border border-[#ffffff14] rounded-[10px] text-sm lg:text-base text-white font-medium capitalize caret-branding focus:outline-3 focus:outline-branding
+    }
+
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-} */
+/* button management */
+
+#review .swiper {
+    /* background:red; */
+    padding-bottom: 50px;
+    padding-top: 10px;
+    padding-left: 7px;
+    padding-right: 7px;
+}
+
+#review .swiper .swiper-pagination-bullet {
+    margin: 6px;
+    background-color: #999;
+    position: relative;
+}
+
+#review .swiper .swiper-pagination-bullet-active {
+    background-color: #ff014f;
+    /* background-color: transparent; */
+}
+
+#review .swiper .swiper-pagination-bullet-active::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: -6px;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #ff014f;
+    border-radius: 100%;
+}
+
+
+/* single-line slide underline start...... */
+.slide-underline {
+    position: relative;
+    display: inline-block;
+    transition: color .5s ease-in-out
+}
+
+.slide-underline::after {
+    content: '';
+    position: absolute;
+    left: 0px;
+    bottom: 0px;
+    width: 100%;
+    height: 2px;
+    background-color: #ff014f;
+
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform .5s ease-in-out;
+
+}
+
+.slide-underline:hover {
+    color: #ff014f
+}
+
+.slide-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left
+}
