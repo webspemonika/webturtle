@@ -1,4 +1,5 @@
-import ArrowBtn from '@/app/components/arrow-btn/ArrowBtn';
+"use client";
+import ArrowBtn from '@/components/arrow-btn/ArrowBtn';
 import SocialLink from '@/utils/social-link/SocialLink';
 import Image from 'next/image';
 import React from 'react';
@@ -10,7 +11,7 @@ import { TfiLinkedin } from 'react-icons/tfi';
 const HeroSection = () => {
     return (
         <section className=" relative bg-[url(/bg-images/light-nav-hero-bg.jpg)] dark:bg-[url(/bg-images/nav-hero-bg.jpg)] bg-no-repeat bg-cover bg-center py-10 lg:pt-30 lg:pb-0 ">
-            
+
             <div className="container">
 
                 <div className="mobile-padding grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-20 justify-between items-center   ">

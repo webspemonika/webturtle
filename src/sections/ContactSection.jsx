@@ -31,7 +31,7 @@ const ContactSection = () => {
     }
   ]
   return (
-    <section id="contact" className="lg:py-10 py-5  ">
+    <section id="contact" className="section-padding border-bottom ">
       <div className="container  ">
         <div
           className=" mx-1.5 lg:mx-0 p-4 lg:px-15 lg:py-20 bg-[#141414] rounded-lg

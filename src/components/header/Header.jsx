@@ -1,11 +1,30 @@
-import React from 'react';
+"use client";
+import React, { useEffect, useState } from 'react';
 // import { Image } from 'next/image';
 import Link from 'next/link';
 import MobileMenu from '@/utils/mobile-menu/MobileMenu';
+import Image from 'next/image';
 
 const Header = () => {
+
+const [scroll, setScroll] = useState(false);
+  // Scroll detection effect......
+  const scrollHandler = () => {
+    if (window.scrollY > 60) {
+      setScroll(true);
+    } else {
+      setScroll(false);
+    }
+  };
+  useEffect(() => {
+    window.addEventListener('scroll', scrollHandler);
+    return () => window.removeEventListener('scroll', scrollHandler);
+  }, []);
+
     return (
-        <section className="py-2 border-b border-b-border-gray mb-4 ">
+        <section className={` py-5 w-full fixed top-0 left-0 z-1000 transition-all duration-700 
+        ${scroll ? '  bg-white/10 backdrop-blur-xl  shadow-xl' : ''}`
+    }>
             <div className="container">
 
 {/* desktop layout start  */}
@@ -13,10 +32,16 @@ const Header = () => {
                 <div className="flex justify-between items-center">
                     {/* nav-logo start  */}
                     <div className="hidden lg:block">
-                        <Link href="/">
-                            <h1 className="white-sm-text "> Monika Akther </h1>
-                            <p className="muted-gray-xs-text mt-1"> laravel developer & Problem solver </p>
-                        </Link>
+                      
+  <Image
+    src="/logos/nav-logo.png"
+    alt="Nav Logo"
+    
+    width={100}
+    height={100}
+    className="object-contain"
+  />
+
 
                     </div>
                     {/* nav-logo end---------------- */}
@@ -35,10 +60,10 @@ const Header = () => {
                         <ul className=''>
                             <ul className='text-white hidden lg:flex space-x-10'>
                                 <li> <Link  href="#hero"        className=' white-base-text ' > home </Link> </li>
-                                <li> <Link  href="#resume"      className=' white-base-text ' > resume </Link> </li>
+                                <li> <Link  href="#feature"      className=' white-base-text ' > resume </Link> </li>
                                 <li> <Link  href="#skill"       className=' white-base-text '> skill </Link> </li>
                                 <li> <Link  href="#project"     className=' white-base-text ' > project </Link> </li>
-                                <li> <Link  href="#testimonial" className=' white-base-text ' > testimonial </Link> </li>
+                                <li> <Link  href="#review" className=' white-base-text ' > testimonial </Link> </li>
                                 <li> <Link  href="#contact"     className=' white-base-text ' > contact </Link> </li>
                             </ul>
                         </ul>

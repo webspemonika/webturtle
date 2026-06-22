@@ -1,7 +1,9 @@
 import { Poppins, Rajdhani, Dancing_Script, Roboto } from "next/font/google";
 import "./globals.css";
-import Header from "./components/header/Header";
-import Footer from "./components/footer/Footer";
+import Header from "@/components/header/Header";
+import Footer from '@/components/footer/Footer';
+
+
 
 
 // google fonts start ( i use 4 fonts )
@@ -48,8 +50,11 @@ export default function RootLayout({ children }) {
       className={`${poppins.variable} ${rajdhani.variable} ${dancingScript.variable} ${roboto.variable}`}
     >
       <body className="min-h-full flex flex-col">
+
         <Header/>
+
         {children}
+
         <Footer/>
         
         

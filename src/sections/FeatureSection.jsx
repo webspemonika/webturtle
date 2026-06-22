@@ -37,7 +37,7 @@ const FeatureSection = () => {
 
   ]
   return (
-    <section className="section-padding border-bottom">
+    <section id="feature" className="section-padding border-bottom">
       <div className="container">
         <div className="mobile-padding grid grid-cols-1 lg:grid-cols-3 gap-3 lg:gap-7.5  ">
           {features.map((feature, index) => {
